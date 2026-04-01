@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guilbert Signalétique — Qualification prospect</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --g-green:#8caa2d;--g-green-dark:#6d8a1a;--g-green-light:#a4c342;
+  --g-green-glow:rgba(140,170,45,.12);--g-green-bg:rgba(140,170,45,.06);
+  --g-charcoal:#2d2d2d;--g-dark:#1a1a1a;
+  --g-warm:#faf8f5;--g-card:#ffffff;--g-border:#ebe8e2;
+  --g-txt:#2d2d2d;--g-txt-mid:#6b6b60;--g-txt-light:#9e9e90;
+  --g-red:#d94848;--g-red-light:rgba(217,72,72,.07);
+  --g-success:#3a8f5c;--g-success-light:rgba(58,143,92,.08);
+  --radius:8px;
+  --shadow:0 1px 3px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+  --shadow-lg:0 4px 24px rgba(0,0,0,.08);
+}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;background:var(--g-warm);
+  color:var(--g-txt);min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+
+/* ── HEADER ── */
+header{
+  background:var(--g-green);padding:0;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 16px rgba(140,170,45,.3);
+}
+.header-top{
+  background:var(--g-charcoal);padding:6px 24px;
+  font-size:12px;color:rgba(255,255,255,.6);text-align:center;letter-spacing:.5px;
+}
+.header-main{
+  display:flex;align-items:center;padding:14px 24px;gap:16px;
+}
+.logo-text{
+  font-family:'Fraunces',serif;font-size:22px;color:#fff;font-weight:600;
+  letter-spacing:1px;
+}
+.logo-text span{
+  font-weight:400;font-size:13px;display:block;letter-spacing:2px;
+  text-transform:uppercase;opacity:.8;margin-top:-2px;
+}
+.header-right{
+  margin-left:auto;display:flex;align-items:center;gap:12px;
+}
+.header-badge{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--g-charcoal);background:rgba(255,255,255,.9);padding:6px 14px;border-radius:20px;
+}
+.header-phone{
+  font-size:13px;font-weight:600;color:#fff;opacity:.9;
+}
+
+/* ── LAYOUT ── */
+.shell{max-width:700px;margin:0 auto;padding:28px 16px 80px}
+
+/* ── STEPPER ── */
+.stepper{
+  display:flex;gap:4px;margin-bottom:28px;
+}
+.stepper-item{
+  flex:1;padding:10px 6px;text-align:center;font-size:10px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1.2px;color:var(--g-txt-light);
+  background:var(--g-card);border:1px solid var(--g-border);
+  border-radius:var(--radius);position:relative;transition:all .3s;cursor:default;
+}
+.stepper-item.active{
+  color:var(--g-green-dark);background:#fff;
+  border-color:var(--g-green);box-shadow:0 0 0 3px var(--g-green-glow);
+}
+.stepper-item.done{color:var(--g-success);border-color:var(--g-success-light);background:var(--g-success-light)}
+.stepper-item.done::before{content:'✓ '}
+
+/* ── CARDS ── */
+.step{display:none;animation:rise .35s ease}
+.step.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.card{
+  background:var(--g-card);border:1px solid var(--g-border);border-radius:12px;
+  padding:32px 28px;box-shadow:var(--shadow);
+}
+
+.phase-tag{
+  display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;
+  text-transform:uppercase;letter-spacing:2px;color:var(--g-green-dark);margin-bottom:14px;
+}
+.phase-tag .bar{width:20px;height:3px;border-radius:2px;background:var(--g-green)}
+
+.step-title{
+  font-family:'Fraunces',serif;font-size:26px;color:var(--g-dark);margin-bottom:6px;font-weight:600;
+}
+.step-sub{font-size:13px;color:var(--g-txt-mid);margin-bottom:24px;line-height:1.6}
+
+/* ── SCRIPT BUBBLE ── */
+.script{
+  background:var(--g-green-bg);
+  border:1px solid rgba(140,170,45,.15);border-left:3px solid var(--g-green);
+  padding:14px 16px;border-radius:0 10px 10px 0;
+  margin-bottom:18px;font-size:13px;color:var(--g-txt-mid);line-height:1.7;
+}
+.script em{font-style:italic;color:var(--g-green-dark)}
+.script strong{color:var(--g-dark);font-weight:700}
+.script .relance{
+  display:block;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(140,170,45,.2);
+  font-size:12px;color:var(--g-txt-light);
+}
+.script .relance b{color:var(--g-green-dark);font-weight:600}
+
+/* ── FORMS ── */
+.fg{margin-bottom:18px}
+.fg:last-child{margin-bottom:0}
+label{display:block;font-size:12px;font-weight:700;color:var(--g-dark);margin-bottom:5px;letter-spacing:.2px}
+label .req{color:var(--g-red);margin-left:2px}
+label .note{font-weight:400;color:var(--g-txt-light);font-size:11px;margin-left:4px}
+
+input[type="text"],input[type="email"],input[type="tel"],input[type="number"],
+select,textarea{
+  width:100%;padding:11px 14px;border:1.5px solid var(--g-border);border-radius:var(--radius);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:var(--g-txt);
+  background:#fff;transition:border .2s,box-shadow .2s;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--g-green);box-shadow:0 0 0 3px var(--g-green-glow);
+}
+textarea{resize:vertical;min-height:72px}
+select{
+  appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='%239e9e90'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:34px;
+}
+
+.row{display:flex;gap:12px}
+.row>.fg{flex:1}
+
+/* ── CHIPS ── */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  padding:8px 15px;border:1.5px solid var(--g-border);border-radius:22px;
+  font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;
+  color:var(--g-txt-mid);background:#fff;user-select:none;
+}
+.chip:hover{border-color:var(--g-green);color:var(--g-green-dark)}
+.chip.on{background:var(--g-green);border-color:var(--g-green);color:#fff}
+
+/* ── PILLS ── */
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{
+  padding:10px 20px;border:1.5px solid var(--g-border);border-radius:var(--radius);
+  font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;
+  color:var(--g-txt-mid);background:#fff;user-select:none;text-align:center;
+}
+.pill:hover{border-color:var(--g-green);color:var(--g-green-dark)}
+.pill.on{background:var(--g-green);border-color:var(--g-green);color:#fff}
+
+/* ── TIPS ── */
+.vtip{
+  display:flex;align-items:flex-start;gap:8px;padding:10px 14px;
+  background:var(--g-green-bg);border:1px solid rgba(140,170,45,.12);
+  border-radius:var(--radius);margin-bottom:16px;
+  font-size:11px;color:var(--g-green-dark);line-height:1.5;font-weight:600;
+}
+.coach{
+  background:rgba(45,45,45,.03);border:1px solid rgba(45,45,45,.06);
+  border-radius:var(--radius);padding:10px 14px;margin-bottom:18px;
+  font-size:11px;color:var(--g-txt-mid);line-height:1.5;
+}
+.coach strong{color:var(--g-dark)}
+
+.not-avail{
+  background:var(--g-red-light);border:1px solid rgba(217,72,72,.12);
+  border-radius:var(--radius);padding:14px 16px;margin-bottom:18px;display:none;
+}
+.not-avail.show{display:block}
+.not-avail label{color:var(--g-red)}
+
+.sep{border:none;border-top:1px dashed var(--g-border);margin:24px 0}
+
+/* ── BUTTONS ── */
+.btn-row{display:flex;justify-content:space-between;align-items:center;margin-top:28px}
+.btn{
+  padding:11px 26px;border-radius:var(--radius);font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .2s;letter-spacing:.3px;
+}
+.btn-next{background:var(--g-green);color:#fff}
+.btn-next:hover{background:var(--g-green-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(140,170,45,.3)}
+.btn-back{background:transparent;color:var(--g-txt-mid);border:1.5px solid var(--g-border)}
+.btn-back:hover{border-color:var(--g-txt-light);color:var(--g-txt)}
+.btn-send{background:var(--g-green);color:#fff;padding:13px 36px;font-size:14px}
+.btn-send:hover{background:var(--g-green-dark);transform:translateY(-1px);box-shadow:0 4px 16px rgba(140,170,45,.35)}
+.btn-reset{
+  margin-top:16px;padding:8px 18px;font-size:12px;background:transparent;
+  border:1px solid var(--g-border);border-radius:var(--radius);color:var(--g-txt-light);
+  cursor:pointer;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;
+}
+.btn-reset:hover{border-color:var(--g-red);color:var(--g-red)}
+
+/* ── SUCCESS ── */
+.success{display:none;text-align:center;padding:48px 24px;animation:rise .4s ease}
+.success.active{display:block}
+.success-icon{
+  width:68px;height:68px;background:var(--g-green-glow);border-radius:50%;
+  display:grid;place-items:center;margin:0 auto 20px;
+}
+.success h2{font-family:'Fraunces',serif;font-size:26px;color:var(--g-dark);margin-bottom:8px}
+.success p{color:var(--g-txt-mid);font-size:13px;line-height:1.6;max-width:400px;margin:0 auto}
+
+.json-box{
+  margin-top:24px;text-align:left;background:var(--g-charcoal);color:rgba(255,255,255,.85);
+  padding:16px;border-radius:var(--radius);font-family:'Courier New',monospace;font-size:11px;
+  max-height:300px;overflow-y:auto;white-space:pre-wrap;word-break:break-all;
+}
+.json-label{font-size:11px;color:var(--g-txt-light);margin-top:20px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.copy{
+  margin-top:8px;padding:6px 16px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);
+  border:1px solid rgba(255,255,255,.12);border-radius:4px;cursor:pointer;font-size:11px;
+  font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;
+}
+.copy:hover{background:rgba(255,255,255,.15);color:#fff}
+
+/* ── STATUS TOAST ── */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  padding:12px 24px;border-radius:var(--radius);font-size:13px;font-weight:600;
+  color:#fff;z-index:200;opacity:0;transition:all .4s ease;
+  box-shadow:0 4px 20px rgba(0,0,0,.15);
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.ok{background:var(--g-success)}
+.toast.err{background:var(--g-red)}
+
+@media(max-width:600px){
+  .row{flex-direction:column;gap:0}
+  .pills{flex-direction:column}
+  .header-main{flex-wrap:wrap}
+  .header-phone{display:none}
+  .card{padding:22px 18px}
+  .step-title{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">Depuis 1920, une entreprise à votre service</div>
+  <div class="header-main">
+    <div class="logo-text">GUILBERT<span>Signalétique</span></div>
+    <div class="header-right">
+      <span class="header-badge">Fiche Qualification</span>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+
+  <div class="stepper">
+    <div class="stepper-item active" data-s="0">Qualifieur</div>
+    <div class="stepper-item" data-s="1">Accroche</div>
+    <div class="stepper-item" data-s="2">Entreprise</div>
+    <div class="stepper-item" data-s="3">Projet</div>
+    <div class="stepper-item" data-s="4">Découverte</div>
+  </div>
+
+  <!-- ═══════ STEP 0 : QUI QUALIFIE ═══════ -->
+  <div class="step active" data-step="0">
+    <div class="card">
+      <div class="phase-tag"><span class="bar"></span> Avant de commencer</div>
+      <h2 class="step-title">Qui qualifie ? 🙋</h2>
+      <p class="step-sub">Sélectionne ton nom pour que la fiche soit attribuée à la bonne personne.</p>
+
+      <div class="fg">
+        <label>Qualifié par <span class="req">*</span></label>
+        <div class="pills" data-field="qualifieur">
+          <div class="pill" data-v="Gwen">Gwen</div>
+          <div class="pill" data-v="Paul">Paul</div>
+          <div class="pill" data-v="Mylène">Mylène</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <span></span>
+        <button class="btn btn-next" onclick="goStep(1)">C'est parti →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ STEP 1 : ACCROCHE ═══════ -->
+  <div class="step" data-step="1">
+    <div class="card">
+      <div class="phase-tag"><span class="bar"></span> Phase 1 — Accroche</div>
+      <h2 class="step-title">On lance la conversation 👋</h2>
+      <p class="step-sub">On identifie le prospect et on vérifie qu'il a un moment pour échanger.</p>
+
+      <div class="script">
+        <strong>Gwen :</strong> "Bonjour <em>[Prénom]</em>, c'est Gwen de Guilbert Signalétique. On a bien reçu votre demande concernant <em>[reprendre le message]</em>. Je vous appelle pour mieux comprendre votre projet afin que Paul puisse vous rappeler avec une réponse adaptée. <strong>Vous avez 5 petites minutes ?</strong>"
+      </div>
+
+      <div class="fg">
+        <label>Civilité</label>
+        <div class="pills" data-field="civilite">
+          <div class="pill" data-v="Monsieur">Monsieur</div>
+          <div class="pill" data-v="Madame">Madame</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="fg">
+          <label>Prénom <span class="req">*</span></label>
+          <input type="text" id="prenom" placeholder="Jean-Pierre" />
+        </div>
+        <div class="fg">
+          <label>Nom <span class="req">*</span></label>
+          <input type="text" id="nom" placeholder="Dupont" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="fg">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="email@entreprise.fr" />
+        </div>
+        <div class="fg">
+          <label>Téléphone</label>
+          <input type="tel" id="tel" placeholder="06 00 00 00 00" />
+        </div>
+      </div>
+      <div class="fg">
+        <label>Objet de la demande initiale</label>
+        <input type="text" id="demande" placeholder="Ce que le prospect a demandé à l'origine..." />
+      </div>
+      <div class="fg">
+        <label>Dispo pour échanger ?</label>
+        <div class="pills" data-field="dispo">
+          <div class="pill" data-v="Oui">✓ C'est parti !</div>
+          <div class="pill" data-v="Non">✗ Pas dispo</div>
+        </div>
+      </div>
+      <div class="not-avail" id="notAvail">
+        <label>📅 Créneau de rappel <span class="note">(→ tâche Pipedrive)</span></label>
+        <input type="text" id="creneau" placeholder="Mardi 14h, Jeudi matin..." style="margin-top:6px" />
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goStep(0)">← Retour</button>
+        <button class="btn btn-next" onclick="goStep(2)">On continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ STEP 2 : ENTREPRISE ═══════ -->
+  <div class="step" data-step="2">
+    <div class="card">
+      <div class="phase-tag"><span class="bar"></span> Phase 2 — Entreprise</div>
+      <h2 class="step-title">Qui est en face ? 🏢</h2>
+      <p class="step-sub">On apprend à connaître l'entreprise — ces infos ne sont pas sur le formulaire web.</p>
+
+      <div class="script">
+        <strong>Gwen :</strong> "Pour commencer, <em>vous êtes de quelle entreprise ?</em>"
+      </div>
+      <div class="fg">
+        <label>Q1. Nom de l'entreprise <span class="req">*</span> <span class="note">→ Organisation</span></label>
+        <input type="text" id="entreprise" placeholder="Nom de l'entreprise" />
+      </div>
+
+      <div class="script">
+        <strong>Gwen :</strong> "Et <em>vous êtes dans quel domaine d'activité ?</em>"
+      </div>
+      <div class="fg">
+        <label>Q2. Secteur d'activité <span class="note">→ Organisation > Secteur</span></label>
+        <div class="chips" data-field="secteur">
+          <div class="chip" data-v="BTP">BTP</div>
+          <div class="chip" data-v="Restauration">Restauration</div>
+          <div class="chip" data-v="Retail">Retail</div>
+          <div class="chip" data-v="Médical">Médical</div>
+          <div class="chip" data-v="Automobile">Automobile</div>
+          <div class="chip" data-v="Immobilier">Immobilier</div>
+          <div class="chip" data-v="Services">Services</div>
+          <div class="chip" data-v="Autre">Autre</div>
+        </div>
+      </div>
+
+      <div class="script">
+        <strong>Gwen :</strong> "C'est pour <em>un site ou vous avez plusieurs établissements ?</em>"
+      </div>
+      <div class="row">
+        <div class="fg">
+          <label>Q3. Mono-site / Multi-sites <span class="note">→ Organisation</span></label>
+          <div class="pills" data-field="multisite">
+            <div class="pill" data-v="Mono-site">Mono-site</div>
+            <div class="pill" data-v="Multi-sites">Multi-sites 💰</div>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Nb établissements <span class="note">(si multi)</span></label>
+          <input type="number" id="nbSites" placeholder="5" min="1" />
+        </div>
+      </div>
+
+      <div class="script">
+        <strong>Gwen :</strong> "En termes de taille, <em>vous êtes combien à peu près ?</em>"
+      </div>
+      <div class="fg">
+        <label>Q4. Effectif <span class="note">→ Organisation > Effectif</span></label>
+        <div class="pills" data-field="effectif">
+          <div class="pill" data-v="1-10">1 – 10</div>
+          <div class="pill" data-v="10-50">10 – 50</div>
+          <div class="pill" data-v="50-250">50 – 250</div>
+          <div class="pill" data-v="250+">250 +</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goStep(1)">← Retour</button>
+        <button class="btn btn-next" onclick="goStep(3)">Suivant →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ STEP 3 : PROJET ═══════ -->
+  <div class="step" data-step="3">
+    <div class="card">
+      <div class="phase-tag"><span class="bar"></span> Phase 3 — Projet</div>
+      <h2 class="step-title">De quoi on parle ? 🎯</h2>
+      <p class="step-sub">On cadre le type de projet, le contexte, et ce que le prospect a déjà sous la main.</p>
+
+      <div class="script">
+        <strong>Gwen :</strong> "Vous me parliez de <em>[reformuler]</em>. Plus précisément, <em>c'est pour quel type de réalisation ?</em>"
+      </div>
+      <div class="fg">
+        <label>Q5. Type de prestation <span class="req">*</span> <span class="note">→ Affaire > Type (multi)</span></label>
+        <div class="chips" data-field="prestation" data-multi="true">
+          <div class="chip" data-v="Enseigne lumineuse">Enseigne lumineuse</div>
+          <div class="chip" data-v="Enseigne non lumineuse">Enseigne non lumineuse</div>
+          <div class="chip" data-v="Signalétique institutionnelle">Signalétique institutionnelle</div>
+          <div class="chip" data-v="Signalétique décorative">Signalétique décorative</div>
+          <div class="chip" data-v="Panneaux">Panneaux</div>
+          <div class="chip" data-v="Protection solaire">Protection solaire</div>
+          <div class="chip" data-v="Covering véhicule">Covering véhicule</div>
+          <div class="chip" data-v="Marquage vitrine">Marquage vitrine</div>
+          <div class="chip" data-v="Autre">Autre</div>
+        </div>
+      </div>
+
+      <hr class="sep" />
+
+      <div class="script">
+        <strong>Gwen :</strong> "Et <em>qu'est-ce qui vous a poussé à lancer ce projet maintenant ?</em>"
+        <span class="relance"><b>Si besoin, relancer :</b> "C'est suite à <em>une ouverture ? un changement ? une obligation ?</em>"</span>
+      </div>
+      <div class="fg">
+        <label>Q6. Contexte & déclencheur <span class="req">*</span> <span class="note">→ Affaire > Nature + Note</span></label>
+        <div class="chips" data-field="contexte" data-multi="true">
+          <div class="chip" data-v="Ouverture / Création">🆕 Ouverture / Création</div>
+          <div class="chip" data-v="Remplacement">🔄 Remplacement</div>
+          <div class="chip" data-v="Rénovation">🔧 Rénovation</div>
+          <div class="chip" data-v="Changement nom / logo">✏️ Changement nom / logo</div>
+          <div class="chip" data-v="Mise en conformité">📋 Mise en conformité</div>
+          <div class="chip" data-v="Autre">Autre</div>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Ce qu'il/elle a dit <span class="note">verbatim</span></label>
+        <textarea id="declencheur" rows="2" placeholder="Les mots du prospect, tels quels..."></textarea>
+      </div>
+      <div class="coach">
+        <strong>💡 Astuce :</strong> Remplacement ou obligation = souvent urgent. Ouverture = gros budget potentiel. Creuse le <em>"pourquoi maintenant"</em>.
+      </div>
+
+      <hr class="sep" />
+
+      <div class="script">
+        <strong>Gwen :</strong> "Vous avez déjà <em>un logo, des visuels, une charte graphique ?</em>"
+      </div>
+      <div class="fg">
+        <label>Q7. Visuels disponibles <span class="note">→ Affaire > Visuels dispo</span></label>
+        <div class="pills" data-field="visuels">
+          <div class="pill" data-v="Oui">✓ Oui</div>
+          <div class="pill" data-v="Non">✗ Non</div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--g-txt-light);margin-top:-10px;margin-bottom:6px">Si non : <em>"Pas de souci, notre équipe créa pourra vous proposer des maquettes."</em></p>
+
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goStep(2)">← Retour</button>
+        <button class="btn btn-next" onclick="goStep(4)">Suivant →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ STEP 4 : DECOUVERTE ═══════ -->
+  <div class="step" data-step="4">
+    <div class="card">
+      <div class="phase-tag"><span class="bar"></span> Phase 4 — Découverte</div>
+      <h2 class="step-title">On creuse la douleur 🔥</h2>
+      <p class="step-sub">C'est ici que tout se joue. Ces réponses sont le carburant de Paul pour closer.</p>
+
+      <div class="vtip">
+        <span>📝</span>
+        <span><strong>VERBATIM</strong> — Note les mots exacts du prospect. Chaque expression compte pour la présentation de Paul.</span>
+      </div>
+
+      <!-- Q8. Problème actuel -->
+      <div class="script">
+        <strong>Gwen :</strong> "Vous avez déjà <em>une signalétique en place ? Quel est le principal souci avec ?</em>"
+      </div>
+      <div class="fg">
+        <label>Q8. Problème actuel <span class="req">*</span> <span class="note">→ Affaire > Note</span></label>
+        <textarea id="probleme" rows="2" placeholder="'Pas visible la nuit', 'ça fait vieux', 'l'enseigne est cassée'..."></textarea>
+      </div>
+
+      <!-- Q9. Impact -->
+      <div class="script">
+        <strong>Gwen :</strong> "Et concrètement, <em>aujourd'hui, ça a quoi comme impact pour vous ?</em>"
+      </div>
+      <div class="coach">
+        <strong>🎯 On cherche le point de douleur.</strong> Ne te contente pas de "c'est pas beau". Pousse jusqu'à l'impact business.
+      </div>
+      <div class="fg">
+        <label>Q9. Impact <span class="req">*</span> <span class="note">→ Affaire > Note</span></label>
+        <div class="chips" data-field="impact" data-multi="true">
+          <div class="chip" data-v="Perte de visibilité">👁️ On perd en visibilité</div>
+          <div class="chip" data-v="Perte de clients">📉 On perd des clients</div>
+          <div class="chip" data-v="Image pas pro">😬 Ça fait pas pro</div>
+          <div class="chip" data-v="Obligation de refaire">⚠️ On doit refaire</div>
+          <div class="chip" data-v="Autre">Autre</div>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Ses mots exacts sur l'impact <span class="note">verbatim</span></label>
+        <textarea id="impactVerbatim" rows="2" placeholder="Ce qu'il/elle a dit, tel quel..."></textarea>
+      </div>
+
+      <hr class="sep" />
+
+      <!-- Q10. Concurrence -->
+      <div class="script">
+        <strong>Gwen :</strong> "Est-ce que vous avez déjà <em>contacté d'autres prestataires</em> pour ce projet ?"
+      </div>
+      <div class="fg">
+        <label>Q10. Autres prestataires <span class="note">→ Affaire > Concurrence</span></label>
+        <div class="pills" data-field="concurrence">
+          <div class="pill" data-v="Non">Non</div>
+          <div class="pill" data-v="Oui">Oui</div>
+          <div class="pill" data-v="En cours">En cours</div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--g-txt-light);margin-top:-10px;margin-bottom:18px">Si oui : on note, on ne creuse pas. Paul gérera ça en RDV.</p>
+
+      <hr class="sep" />
+
+      <!-- Q11. Budget / Maturité -->
+      <div class="script">
+        <strong>Gwen :</strong> "Vous avez déjà <em>une enveloppe budgétaire en tête</em> pour ce projet ?"
+        <span class="relance"><b>Si flou / pas de réponse :</b> "C'est un projet que vous comptez <em>lancer rapidement</em> ou vous êtes plutôt <em>en phase de réflexion</em> ?"</span>
+      </div>
+      <div class="row">
+        <div class="fg">
+          <label>Q11. Budget <span class="note">→ Affaire > Budget</span></label>
+          <input type="text" id="budget" placeholder="~5 000€, pas d'idée, à chiffrer..." />
+        </div>
+        <div class="fg">
+          <label>Maturité</label>
+          <div class="pills" data-field="maturite">
+            <div class="pill" data-v="Lancement rapide">🚀 Rapide</div>
+            <div class="pill" data-v="Réflexion">🤔 Réflexion</div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="sep" />
+
+      <!-- Q12. Urgence -->
+      <div class="script">
+        <strong>Gwen :</strong> "<em>Qu'est-ce qui se passe si ce projet n'est pas fait rapidement ?</em>"
+      </div>
+      <div class="coach">
+        <strong>🔥 C'est LA question.</strong> Si le prospect verbalise lui-même les conséquences du non-agir, Paul aura un levier en or pour closer.
+      </div>
+      <div class="fg">
+        <label>Q12. Conséquence du non-agir <span class="note">→ Affaire > Note</span></label>
+        <textarea id="urgence" rows="2" placeholder="'On rate l'ouverture', 'On reste invisible tout l'été', 'Le bailleur nous relance'..."></textarea>
+      </div>
+
+      <hr class="sep" />
+
+      <div class="fg">
+        <label>Notes libres pour Paul <span class="note">(optionnel)</span></label>
+        <textarea id="notes" rows="2" placeholder="Infos bonus, feeling, à savoir..."></textarea>
+      </div>
+
+      <hr class="sep" />
+
+      <!-- VERDICT INTERNE -->
+      <div style="background:var(--g-charcoal);border-radius:var(--radius);padding:18px 20px;">
+        <label style="color:#fff;font-size:13px;margin-bottom:8px">🏁 Verdict — Ce prospect est-il qualifié pour un devis ? <span class="req">*</span></label>
+        <div class="pills" data-field="qualifie">
+          <div class="pill" data-v="Oui" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff;font-weight:700">✅ Oui, on envoie un devis</div>
+          <div class="pill" data-v="Non" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff;font-weight:700">❌ Non, pas qualifié</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goStep(3)">← Retour</button>
+        <button class="btn btn-send" onclick="submitForm()">✓ Envoyer la fiche</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ SUCCESS ═══════ -->
+  <div class="success" id="successScreen">
+    <div class="card">
+      <div class="success-icon">
+        <svg width="28" height="28" fill="none" stroke="var(--g-success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 20 24 6"/></svg>
+      </div>
+      <h2>C'est envoyé ! 🎉</h2>
+      <p id="successMsg">La fiche a bien été transmise. Paul va recevoir toutes les infos pour préparer son appel.</p>
+
+      <div class="json-label">Données transmises</div>
+      <div class="json-box" id="jsonPreview"></div>
+      <button class="copy" onclick="copyJson()">📋 Copier le JSON</button>
+      <br>
+      <button class="btn-reset" onclick="resetForm()">🔄 Nouvelle qualification</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// 🔗 WEBHOOK MAKE.COM — MODIFIER L'URL ICI
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const WEBHOOK_URL = 'https://hook.eu2.make.com/VOTRE-WEBHOOK-ICI';
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+let current = 0;
+const pills = {};
+const chips = {};
+
+// Pills
+document.querySelectorAll('.pills').forEach(group => {
+  const field = group.dataset.field;
+  group.querySelectorAll('.pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      group.querySelectorAll('.pill').forEach(p => p.classList.remove('on'));
+      pill.classList.add('on');
+      pills[field] = pill.dataset.v;
+      if (field === 'dispo') document.getElementById('notAvail').classList.toggle('show', pill.dataset.v === 'Non');
+    });
+  });
+});
+
+// Chips
+document.querySelectorAll('.chips').forEach(group => {
+  const field = group.dataset.field;
+  const multi = group.dataset.multi === 'true';
+  chips[field] = [];
+  group.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      if (multi) {
+        chip.classList.toggle('on');
+        const v = chip.dataset.v;
+        if (chips[field].includes(v)) chips[field] = chips[field].filter(x => x !== v);
+        else chips[field].push(v);
+      } else {
+        group.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+        chip.classList.add('on');
+        chips[field] = [chip.dataset.v];
+      }
+    });
+  });
+});
+
+function goStep(n) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.querySelector(`[data-step="${n}"]`).classList.add('active');
+  document.querySelectorAll('.stepper-item').forEach((s, i) => {
+    s.classList.remove('active', 'done');
+    if (i < n) s.classList.add('done');
+    if (i === n) s.classList.add('active');
+  });
+  current = n;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function v(id) { return document.getElementById(id)?.value?.trim() || ''; }
+
+function collectData() {
+  return {
+    timestamp: new Date().toISOString(),
+    qualifie_par: pills.qualifieur || '',
+    prospect: {
+      civilite: pills.civilite || '',
+      prenom: v('prenom'),
+      nom: v('nom'),
+      email: v('email'),
+      telephone: v('tel'),
+      demande_initiale: v('demande'),
+    },
+    disponibilite: {
+      disponible: pills.dispo || '',
+      creneau_rappel: v('creneau'),
+    },
+    entreprise: {
+      nom: v('entreprise'),
+      secteur: chips.secteur?.[0] || '',
+      multisite: pills.multisite || '',
+      nb_etablissements: v('nbSites') ? parseInt(v('nbSites')) : null,
+      effectif: pills.effectif || '',
+    },
+    projet: {
+      types_prestation: chips.prestation || [],
+      contexte_declencheur: chips.contexte || [],
+      declencheur_verbatim: v('declencheur'),
+      visuels_disponibles: pills.visuels || '',
+    },
+    decouverte: {
+      probleme_actuel: v('probleme'),
+      impact: chips.impact || [],
+      impact_verbatim: v('impactVerbatim'),
+      concurrence: pills.concurrence || '',
+      budget: v('budget'),
+      maturite_projet: pills.maturite || '',
+      consequence_non_agir: v('urgence'),
+      notes_complementaires: v('notes'),
+    },
+    verdict: {
+      qualifie_pour_devis: pills.qualifie || '',
+    }
+  };
+}
+
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(() => t.className = 'toast', 3500);
+}
+
+async function submitForm() {
+  const payload = collectData();
+  const jsonStr = JSON.stringify(payload, null, 2);
+  document.getElementById('jsonPreview').textContent = jsonStr;
+
+  if (WEBHOOK_URL && !WEBHOOK_URL.includes('VOTRE-WEBHOOK')) {
+    try {
+      const resp = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (resp.ok) {
+        showToast('✓ Fiche envoyée à Make.com !', 'ok');
+        document.getElementById('successMsg').textContent = 'La fiche a bien été transmise. Paul va recevoir toutes les infos pour préparer son appel.';
+      } else {
+        showToast('✗ Erreur webhook (HTTP ' + resp.status + ')', 'err');
+        document.getElementById('successMsg').textContent = 'Erreur webhook (HTTP ' + resp.status + '). Le JSON est dispo ci-dessous pour copie manuelle.';
+      }
+    } catch (e) {
+      showToast('✗ Impossible de joindre le webhook', 'err');
+      document.getElementById('successMsg').textContent = 'Impossible de joindre le webhook. Vérifie l\'URL dans le code. JSON ci-dessous.';
+    }
+  } else {
+    showToast('⚠️ Webhook non configuré — JSON généré', 'err');
+    document.getElementById('successMsg').textContent = 'Webhook pas encore configuré. Modifie WEBHOOK_URL dans le code. En attendant, copie le JSON ci-dessous.';
+  }
+
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.stepper-item').forEach(s => { s.classList.remove('active'); s.classList.add('done'); });
+  document.getElementById('successScreen').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function copyJson() {
+  const txt = document.getElementById('jsonPreview').textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = document.querySelector('.copy');
+    btn.textContent = '✓ Copié !';
+    setTimeout(() => btn.textContent = '📋 Copier le JSON', 2000);
+  });
+}
+
+function resetForm() {
+  document.querySelectorAll('input, textarea').forEach(el => el.value = '');
+  document.querySelectorAll('.pill, .chip').forEach(el => el.classList.remove('on'));
+  Object.keys(pills).forEach(k => delete pills[k]);
+  Object.keys(chips).forEach(k => chips[k] = []);
+  document.getElementById('notAvail').classList.remove('show');
+  document.getElementById('successScreen').classList.remove('active');
+  document.getElementById('prefillBanner')?.remove();
+  goStep(0);
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// 📥 PRÉ-REMPLISSAGE VIA URL (depuis Pipedrive)
+// 
+// Paramètres supportés :
+//   ?prenom=Jean-Pierre
+//   &nom=Dupont
+//   &email=jp@entreprise.fr
+//   &tel=0600000000
+//   &message=Je cherche une enseigne lumineuse
+//   &civilite=Monsieur
+//   &entreprise=Dupont SAS
+//   &qualifieur=Gwen          ← NOUVEAU : pré-sélectionne le qualifieur
+//   &objet=Enseigne lumineuse ← NOUVEAU : alias pour message/demande
+//
+// Exemple complet (lien Pipedrive) :
+//   qualification-contact.php?prenom=Paul&nom=Martin&email=paul@acme.fr&tel=0612345678&entreprise=Acme%20BTP&message=Enseigne%20lumineuse&qualifieur=Gwen&civilite=Monsieur
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+(function prefillFromURL() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.toString() === '') return;
+
+  let count = 0;
+
+  // 1. Champs texte (input / textarea)
+  const mapping = {
+    prenom: 'prenom',
+    nom: 'nom',
+    email: 'email',
+    tel: 'tel',
+    telephone: 'tel',
+    message: 'demande',
+    demande: 'demande',
+    objet: 'demande',
+    entreprise: 'entreprise',
+  };
+
+  for (const [param, fieldId] of Object.entries(mapping)) {
+    const val = params.get(param);
+    if (val) {
+      const el = document.getElementById(fieldId);
+      if (el && !el.value) {
+        el.value = decodeURIComponent(val);
+        el.style.borderColor = 'var(--g-green)';
+        el.style.background = 'var(--g-green-bg)';
+        count++;
+      }
+    }
+  }
+
+  // 2. Civilité (pill)
+  const civ = params.get('civilite');
+  if (civ) {
+    const target = document.querySelector(`[data-field="civilite"] .pill[data-v="${civ}"]`);
+    if (target) { target.click(); count++; }
+  }
+
+  // 3. Qualifieur (pill) — NOUVEAU
+  const qualifieur = params.get('qualifieur');
+  if (qualifieur) {
+    const target = document.querySelector(`[data-field="qualifieur"] .pill[data-v="${qualifieur}"]`);
+    if (target) { target.click(); count++; }
+  }
+
+  // 4. Mise à jour dynamique du script d'appel avec le prénom et l'objet
+  const prenom = params.get('prenom');
+  const objet = params.get('message') || params.get('demande') || params.get('objet');
+  if (prenom || objet) {
+    const scriptEls = document.querySelectorAll('.script');
+    if (scriptEls.length > 0) {
+      // Mettre à jour le premier script (Phase 1 — Accroche)
+      let html = scriptEls[0].innerHTML;
+      if (prenom) {
+        html = html.replace('[Prénom]', decodeURIComponent(prenom));
+      }
+      if (objet) {
+        html = html.replace('[reprendre le message]', decodeURIComponent(objet));
+      }
+      scriptEls[0].innerHTML = html;
+    }
+  }
+
+  // 5. Afficher le bandeau de pré-remplissage
+  if (count > 0) {
+    const banner = document.createElement('div');
+    banner.id = 'prefillBanner';
+    banner.style.cssText = 'background:var(--g-green-bg);border:1px solid rgba(140,170,45,.2);border-radius:var(--radius);padding:10px 16px;margin-bottom:16px;font-size:12px;color:var(--g-green-dark);display:flex;align-items:center;gap:8px;font-weight:600;';
+    const prospectName = [params.get('prenom'), params.get('nom')].filter(Boolean).map(decodeURIComponent).join(' ');
+    banner.innerHTML = '📥 <span>Données pré-remplies depuis Pipedrive' + (prospectName ? ' — <strong>' + prospectName + '</strong>' : '') + ' (' + count + ' champs). Vérifie et complète la fiche.</span>';
+    document.querySelector('.stepper').after(banner);
+
+    // 6. Auto-avancer à l'étape 1 si le qualifieur est déjà sélectionné
+    if (qualifieur) {
+      setTimeout(() => goStep(1), 400);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
